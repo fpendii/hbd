@@ -127,7 +127,7 @@ section{margin-top:44px}
     <p id="pesanKamera" role="status" hidden></p>
     <div id="hasil" hidden>
       <canvas id="kanvas" width="1080" height="1350" role="img" aria-label="Foto ulang tahun dengan bingkai"></canvas>
-      <div class="pilih"><button id="simpan">Simpan</button><button id="kirim" hidden>Kirim</button></div>
+      <div class="pilih"><button id="simpan">Simpan</button></div>
     </div>
   </section>
 
@@ -248,17 +248,12 @@ $('jepret').onclick = () => {
   matikanKamera();
   $('bukaKamera').textContent = 'Foto ulang';
   $('hasil').hidden = false;
-  const uji = new File([''], 'a.jpg', {type:'image/jpeg'});
-  $('kirim').hidden = !(navigator.canShare && navigator.canShare({files:[uji]}));
 };
 $('simpan').onclick = () => $('kanvas').toBlob(b => {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(b); a.download = 'foto-ulang-tahun.jpg';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-}, 'image/jpeg', .92);
-$('kirim').onclick = () => $('kanvas').toBlob(b => {
-  navigator.share({files:[new File([b], 'foto-ulang-tahun.jpg', {type:'image/jpeg'})]}).catch(() => {});
 }, 'image/jpeg', .92);
 let kabur = 0;
 $('nggak').onclick = () => {
